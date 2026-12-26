@@ -5,6 +5,7 @@ dist/
 publish/
 Release/
 *.exe
+!*-Setup.exe
 *.pdb
 *.user
 *.suo
