@@ -11,6 +11,10 @@ ships with Windows — nothing to download, no installer runtime.
 ![.NET](https://img.shields.io/badge/.NET%20Framework-4.x-512BD4)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+## Screenshot
+
+![Derin Temizlik](screenshot.png)
+
 ## Features
 
 - **One list of everything installed** — 64-bit and 32-bit `HKLM` plus `HKCU` uninstall keys, with icons, size,
