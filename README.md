@@ -15,6 +15,10 @@ ships with Windows — nothing to download, no installer runtime.
 
 ![Derin Temizlik](screenshot.png)
 
+## Download
+
+The built **`DerinTemizlik-Setup.exe`** is included in this repository (and attached to the [latest release](https://github.com/mudoss/Derin-Temizlik/releases/latest)). Run it — it needs administrator permission once — and it installs Derin Temizlik with `DerinTemizlik.exe`.
+
 ## Features
 
 - **One list of everything installed** — 64-bit and 32-bit `HKLM` plus `HKCU` uninstall keys, with icons, size,
