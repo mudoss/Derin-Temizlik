@@ -1,5 +1,7 @@
 # Derin Temizlik
 
+![Screenshot](screenshot.png)
+
 Derin Temizlik is a deep uninstaller and leftover cleaner for Windows 10/11.
 
 ## What It Is Used For
