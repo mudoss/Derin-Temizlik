@@ -1,6 +1,6 @@
 # Derin Temizlik
 
-![Screenshot](screenshot.png)
+![Preview](screenshot.png)
 
 Derin Temizlik is a deep uninstaller and leftover cleaner for Windows 10/11.
 
@@ -15,6 +15,12 @@ Derin Temizlik completely uninstalls Windows applications and scans your system 
 - **🔍 Leftover Scanner**: Detects and purges abandoned registry entries and leftover directories.
 - **⚡ Portable & Fast**: Single native executable with a clean modern UI.
 - **🛡️ Safe Cleanup**: Guided deletion with confirmation safeguards.
+
+---
+
+## Screenshots / Previews
+
+![Preview](screenshot.png)
 
 ---
 
