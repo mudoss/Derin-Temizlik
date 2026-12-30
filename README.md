@@ -1,9 +1,9 @@
-# Gıcır Gıcır
+# Squeaky Clean
 
-Gıcır Gıcır (Squeaky Clean) is a deep uninstaller and leftover cleaner for Windows 10/11.
+Squeaky Clean (Gıcır Gıcır) is a deep uninstaller and leftover cleaner for Windows 10/11.
 
 ## What It Is Used For
-Gıcır Gıcır completely uninstalls Windows applications, watches installation and removal to find everything a program leaves behind — registry keys, folders, shortcuts, services, scheduled tasks, firewall rules and PATH entries — and cleans up leftovers of software that is already gone.
+Squeaky Clean completely uninstalls Windows applications, watches installations and removals to find everything a program leaves behind — registry keys, folders, shortcuts, services, scheduled tasks, firewall rules and PATH entries — and cleans up leftovers of software that is already gone.
 
 ---
 
@@ -28,7 +28,7 @@ Gıcır Gıcır completely uninstalls Windows applications, watches installation
 
 ## How to Use
 
-1. Run Gıcır Gıcır.
+1. Run Squeaky Clean.
 2. Select an installed application from the list to uninstall — or tick several and remove them in order.
 3. Review the leftovers it found and clean them.
 4. To catch a program that is still being installed, use **Install Monitor** (or turn on automatic monitoring from the sidebar) and run the installer.
@@ -37,7 +37,7 @@ Gıcır Gıcır completely uninstalls Windows applications, watches installation
 
 ## Download & Install
 
-1. Download `GicirGicir.exe` from the [Releases](https://github.com/mudoss/Gicir-Gicir/releases) page — a single file, nothing to install.
+1. Download `Squeaky Clean.exe` from the [Releases](https://github.com/mudoss/Squeaky-Clean/releases) page — a single file, nothing to install.
    The installer (`Setup.exe`) is built from `setup_olustur.bat`; it adds Start menu and desktop shortcuts and an entry under **Settings > Apps**.
 2. Start the app — Windows asks for administrator permission (UAC), which is needed to remove programs and their leftovers.
 3. Runs on Windows 10 and Windows 11 — the .NET Framework 4.x it needs is already part of Windows. Your preferences (language, accent colour, view) are kept in the program folder.
@@ -46,7 +46,7 @@ Gıcır Gıcır completely uninstalls Windows applications, watches installation
 
 ## License
 
-Gıcır Gıcır is licensed under the **PolyForm Noncommercial License 1.0.0** — see [LICENSE](LICENSE) or <https://polyformproject.org/licenses/noncommercial/1.0.0>.
+Squeaky Clean is licensed under the **PolyForm Noncommercial License 1.0.0** — see [LICENSE](LICENSE) or <https://polyformproject.org/licenses/noncommercial/1.0.0>.
 
 - **Allowed:** personal and other non-commercial use (study, hobby projects, private entertainment, research, non-commercial organizations).
 - **Not allowed:** commercial use, commercial distribution, or selling the software.
