@@ -80,6 +80,6 @@ partial class App {
     }
 
     static string SizeText(long kb) {
-        return kb <= 0 ? "" : kb >= 1048576 ? (kb / 1048576.0).ToString("0.0") + " GB" : (kb / 1024.0).ToString("0") + " MB";
+        return kb <= 0 ? "" : kb < 1024 ? kb + " KB" : kb >= 1048576 ? (kb / 1048576.0).ToString("0.0") + " GB" : (kb / 1024.0).ToString("0") + " MB";
     }
 }

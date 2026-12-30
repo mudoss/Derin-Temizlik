@@ -11,7 +11,8 @@ partial class App {
 
     void Views() {
         view = Read("gorunum.txt", "cards");
-        if (!new[] { "cards", "list", "details" }.Contains(view)) view = "cards";
+        if (view == "list") view = "details";
+        if (!new[] { "cards", "details" }.Contains(view)) view = "cards";
         foreach (Button item in Get<Panel>("Views").Children) {
             var b = item;
             b.Click += (s, e) => { view = (string)b.Tag; Save("gorunum.txt", view); ApplyView(); Mark(); };

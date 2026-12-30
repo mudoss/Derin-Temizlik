@@ -1,13 +1,13 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="Derin Temizlik" Width="1100" Height="720" MinWidth="960" MinHeight="520" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="13"
- Background="{DynamicResource Bg}" Foreground="{DynamicResource Fg}" UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display">
+ Title="Gıcır Gıcır" Width="1100" Height="720" MinWidth="960" MinHeight="520" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="13"
+ Background="{DynamicResource Bg}" Foreground="{DynamicResource Fg}" UseLayoutRounding="True" SnapsToDevicePixels="True">
 <Window.Resources>
  <Style TargetType="Button">
   <Setter Property="Background" Value="{DynamicResource Card}"/><Setter Property="Foreground" Value="{DynamicResource Fg}"/>
   <Setter Property="Padding" Value="18,10"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Cursor" Value="Hand"/><Setter Property="HorizontalContentAlignment" Value="Center"/>
   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
    <Border x:Name="b" CornerRadius="{DynamicResource R}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
-    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/></Border>
+    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Border>
    <ControlTemplate.Triggers>
     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.8"/></Trigger>
     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger>
@@ -48,6 +48,7 @@
   <ScrollViewer Focusable="False" CanContentScroll="True" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Visible"><ItemsPresenter/></ScrollViewer>
  </ControlTemplate>
 </Window.Resources>
+<Grid>
 <Grid x:Name="Root">
  <Grid.ColumnDefinitions><ColumnDefinition Width="240"/><ColumnDefinition/></Grid.ColumnDefinitions>
  <Border Background="{DynamicResource Side}"><DockPanel>
@@ -57,21 +58,24 @@
    <Border Width="240" Padding="14" TextElement.Foreground="{DynamicResource Fg}">
     <StackPanel>
   <Button x:Name="StyleBtn"/>
+  <Button x:Name="DeepBtn" Padding="8,10" Margin="0,8,0,0"/>
+  <Button x:Name="AutoBtn" Padding="8,10" Margin="0,8,0,0"/>
   <Button x:Name="SystemBtn" Padding="8,10" Margin="0,8,0,0"/>
   <TextBlock x:Name="AccentLabel" Margin="2,14,0,8" Foreground="{DynamicResource Sub}"/>
   <WrapPanel x:Name="Swatches"/>
   <TextBlock x:Name="ViewLabel" Margin="2,10,0,8" Foreground="{DynamicResource Sub}"/>
-  <WrapPanel x:Name="Views"><Button x:Name="ViewCards" Tag="cards" Padding="10,6" Margin="0,0,4,4"/><Button x:Name="ViewList" Tag="list" Padding="10,6" Margin="0,0,4,4"/><Button x:Name="ViewDetails" Tag="details" Padding="10,6" Margin="0,0,4,4"/></WrapPanel>
+  <WrapPanel x:Name="Views"><Button x:Name="ViewCards" Tag="cards" Padding="10,6" Margin="0,0,4,4"/><Button x:Name="ViewDetails" Tag="details" Padding="10,6" Margin="0,0,4,4"/></WrapPanel>
   <TextBlock x:Name="LangLabel" Margin="2,10,0,8" Foreground="{DynamicResource Sub}"/>
   <WrapPanel x:Name="Langs">
    <Button x:Name="LangAuto" Padding="7,6" Margin="0,0,4,4"/><Button x:Name="LangTr" Content="Türkçe" Padding="7,6" Margin="0,0,4,4"/><Button x:Name="LangEn" Content="English" Padding="7,6" Margin="0,0,0,4"/>
   </WrapPanel>
     </StackPanel></Border></ContentControl>
   <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="16,24">
-  <TextBlock Text="Derin Temizlik" FontSize="24" FontWeight="Bold" Margin="6,0,0,4"/>
+  <TextBlock x:Name="AppTitle" FontSize="24" FontWeight="Bold" Margin="6,0,0,4"/>
   <TextBlock x:Name="Slogan" Foreground="{DynamicResource Sub}" Margin="6,0,0,28"/>
   <Button x:Name="FolderBtn" Content="Klasörden zorla kaldır" Margin="0,0,0,10"/>
   <Button x:Name="OrphanBtn" Content="Eski kalıntıları temizle" Margin="0,0,0,10"/>
+  <Button x:Name="MonitorBtn" Margin="0,0,0,10"/>
   <Button x:Name="RefreshBtn" Content="Listeyi yenile" Margin="0,0,0,10"/>
  </StackPanel></ScrollViewer></DockPanel></Border>
  <Grid Grid.Column="1" Margin="24,20">
@@ -93,4 +97,15 @@
    <TextBlock x:Name="Chosen" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Sub}"/>
   </DockPanel>
  </Grid>
+</Grid>
+<Border x:Name="Overlay" Visibility="Collapsed" Background="{DynamicResource Bg}">
+ <StackPanel Width="460" VerticalAlignment="Center">
+  <TextBlock x:Name="BusyTitle" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Center"/>
+  <TextBlock x:Name="BusyText" Margin="0,8,0,16" Foreground="{DynamicResource Sub}" TextAlignment="Center" TextTrimming="CharacterEllipsis"/>
+  <ProgressBar IsIndeterminate="True" Height="4" BorderThickness="0" Foreground="{DynamicResource Accent}" Background="{DynamicResource Card}"/>
+  <StackPanel x:Name="BusyButtons" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,24,0,0" Visibility="Collapsed">
+   <Button x:Name="SkipBtn" Margin="0,0,10,0" MinHeight="40" Padding="18,6"/><Button x:Name="DoneBtn" MinHeight="40" Padding="18,6"/>
+  </StackPanel>
+ </StackPanel>
+</Border>
 </Grid></Window>

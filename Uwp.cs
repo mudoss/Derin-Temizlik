@@ -36,6 +36,7 @@ partial class App {
     List<Prog> LoadStore() {
         var result = new List<Prog>();
         string text = PowerShell("Get-AppxPackage | Where-Object { -not $_.IsResourcePackage -and $_.InstallLocation } | ForEach-Object { $_.Name, $_.PackageFullName, $_.PackageFamilyName, $_.Version, $_.InstallLocation, [int]($_.IsFramework -or $_.NonRemovable -or $_.SignatureKind -eq 'System') -join '|' }");
+        if (text.Trim() == "") throw new Exception(L("Windows uygulama listesi alınamadı.", "Could not get the Windows app list."));
         foreach (var line in text.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)) {
             var f = line.Split('|');
             if (f.Length != 6) continue;
@@ -59,14 +60,16 @@ partial class App {
             string file = Directory.GetFiles(Path.GetDirectoryName(p.Logo), Path.GetFileNameWithoutExtension(p.Logo) + "*.png")
                 .Where(f => !f.Contains("contrast-")).OrderByDescending(f => new FileInfo(f).Length).First();
             var img = new BitmapImage();
-            img.BeginInit(); img.CacheOption = BitmapCacheOption.OnLoad; img.DecodePixelWidth = 96; img.UriSource = new Uri(file); img.EndInit();
-            img.Freeze();
-            return img;
+            img.BeginInit(); img.CacheOption = BitmapCacheOption.OnLoad; img.DecodePixelWidth = 256; img.UriSource = new Uri(file); img.EndInit();
+            // mağaza logolarında geniş boş kenar olur
+            var trimmed = Trim(img);
+            trimmed.Freeze();
+            return trimmed;
         } catch { return null; }
     }
 
-    void RemoveUwp(Prog p) {
-        if (!Ask(Warning(p) + p.Name + L(" ve uygulama verileri kalıcı olarak silinecek. Devam?", " and its app data will be permanently deleted. Continue?"))) return;
+    void RemoveUwp(Prog p, bool ask = true) {
+        if (ask && !Ask(Warning(p) + p.Name + L(" ve uygulama verileri kalıcı olarak silinecek. Devam?", " and its app data will be permanently deleted. Continue?"))) return;
         Log(L("Kaldırılıyor: ", "Removing: ") + p.Name);
         string output = PowerShell("try { Remove-AppxPackage -Package '" + p.Package + "' -ErrorAction Stop; if (-not (Get-AppxPackage -ErrorAction Stop | Where-Object PackageFamilyName -eq '" + p.Family + "')) { 'SILINDI' } } catch { $_.Exception.Message }").Trim();
         if (output != "SILINDI") { Log(L("Kaldırılamadı, veriler silinmedi. ", "Removal failed, data was kept. ") + output); return; }

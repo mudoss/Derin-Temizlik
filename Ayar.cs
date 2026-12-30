@@ -11,6 +11,7 @@ partial class App {
     static readonly string[] Colours = { "auto", "#0078D4", "#4F46E5", "#8E44AD", "#D13462", "#E81123", "#F7630C", "#107C10", "#00B7C3" };
 
     static string L(string tr, string en) { return turkish ? tr : en; }
+    static string AppName { get { return L("Gıcır Gıcır", "Squeaky Clean"); } }
     static string FilePath(string name) { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, name); }
     static string Read(string name, string fallback) {
         try { return File.Exists(FilePath(name)) ? File.ReadAllText(FilePath(name)).Trim() : fallback; } catch { return fallback; }
@@ -58,18 +59,27 @@ partial class App {
         };
         showSystem = Read("sistem.txt", "0") == "1";
         Get<Button>("SystemBtn").Click += (s, e) => { showSystem = !showSystem; Save("sistem.txt", showSystem ? "1" : "0"); Language(); Busy(Fill); };
+        deep = Read("derin.txt", "1") == "1";
+        Get<Button>("DeepBtn").Click += (s, e) => { deep = !deep; Save("derin.txt", deep ? "1" : "0"); Language(); };
+        auto = Read("otomatik.txt", "1") == "1";
+        win.ContentRendered += (s, e) => Autostart(auto);
+        Get<Button>("AutoBtn").Click += (s, e) => { auto = !auto; Save("otomatik.txt", auto ? "1" : "0"); Autostart(auto); Language(); };
         Views();
         Language();
     }
 
     void Language() {
         turkish = lang == "tr" || (lang == "auto" && CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "tr");
+        win.Title = AppName;
+        Get<TextBlock>("AppTitle").Text = AppName;
         Get<TextBlock>("Slogan").Text = L("İz bırakmadan kaldır", "Uninstall without a trace");
         Get<Button>("FolderBtn").Content = L("Klasörden zorla kaldır", "Force remove a folder");
         Get<Button>("OrphanBtn").Content = L("Eski kalıntıları temizle", "Clean old leftovers");
         Get<Button>("RefreshBtn").Content = L("Listeyi yenile", "Refresh list");
         Get<TextBlock>("Hint").Text = L("Program ara...", "Search programs...");
         Get<Button>("UninstallBtn").Content = L("Kaldır", "Uninstall");
+        Get<Button>("SkipBtn").Content = L("Vazgeç, sıradakine geç", "Skip");
+        Get<Button>("DoneBtn").Content = L("Kaldırma bitti", "It has finished");
         Get<Button>("ForceBtn").Content = L("Zorla kaldır", "Force remove");
         Get<TextBlock>("AccentLabel").Text = L("Vurgu rengi (A: sistem)", "Accent colour (A: system)");
         Get<TextBlock>("LangLabel").Text = L("Dil", "Language");
@@ -77,10 +87,13 @@ partial class App {
         Get<Button>("StyleBtn").Content = L("Stil: ", "Style: ") + "Windows " + (win11 ? "11" : "10");
         Get<Button>("GearBtn").ToolTip = L("Ayarlar", "Settings");
         Get<TextBlock>("ViewLabel").Text = L("Görünüm", "View");
-        foreach (var pair in new[] { new[] { "ViewCards", L("Kartlar", "Cards") }, new[] { "ViewList", L("Liste", "List") },
+        foreach (var pair in new[] { new[] { "ViewCards", L("Kartlar", "Cards") },
             new[] { "ViewDetails", L("Ayrıntılar", "Details") } })
             Get<Button>(pair[0]).Content = pair[1];
         Get<Button>("SystemBtn").Content = L("Sistem bileşenleri: ", "System components: ") + (showSystem ? L("Açık", "On") : L("Kapalı", "Off"));
+        Get<Button>("MonitorBtn").Content = L("Kurulumu izle", "Monitor an install");
+        Get<Button>("DeepBtn").Content = L("Derin tarama: ", "Deep scan: ") + (deep ? L("Açık", "On") : L("Kapalı", "Off"));
+        Get<Button>("AutoBtn").Content = L("Otomatik izleme: ", "Auto monitor: ") + (auto ? L("Açık", "On") : L("Kapalı", "Off"));
         Headers();
         if (settings != null) settings.Title = L("Ayarlar", "Settings");
         Mark();
